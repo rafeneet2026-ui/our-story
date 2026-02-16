@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Destiny | For Sadia Madam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFFDF5;
+            --gold: #D4AF37;
+            --text-dark: #3E3B39;
+            --soft-pink: #FADADD;
+            --white: #FFFFFF;
+            --blush-red: #E30B5C;
+            --silver: #C0C0C0;
+            --fade-duration: 1.5s;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--cream);
+            font-family: 'Lora', serif;
+            color: var(--text-dark);
+            overflow: hidden; /* Hide scrollbars for page transitions */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- LOADING SPINNER --- */
+        #loading-spinner {
+            position: fixed;
+            inset: 0;
+            background: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            border: 4px solid rgba(212, 175, 55, 0.2);
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- BACKGROUND ELEMENTS --- */
+        #bg-container {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                linear-gradient(rgba(255, 253, 245, 0.95), rgba(255, 253, 245, 0.95)),
+                url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&q=80&w=2000'); /* Makkah/Madinah Placeholder */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            transition: opacity var(--fade-duration) ease;
+        }
+
+        .moonlight-glow {
+            position: fixed;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,253,245,0) 70%);
+            z-index: -1;
+            filter: blur(80px);
+            transition: background var(--fade-duration) ease;
+            pointer-events: none;
+        }
+
+        .calligraphy-name {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Scheherazade New', serif; /* Or any elegant Arabic font */
+            font-size: 2.8rem;
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            opacity: 0.6;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .watermark-quranic {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            opacity: 0.1;
+            white-space: nowrap;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- PARTICLE ANIMATIONS --- */
+        #particle-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .particle {
+            position: absolute;
+            animation: fall linear forwards;
+            opacity: 0;
+            white-space: nowrap;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- UI COMPONENTS --- */
+        .page {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--fade-duration) ease, visibility var(--fade-duration);
+        }
+
+        .page.active { opacity: 1; visibility: visible; }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            position: relative;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+        }
+
+        .typewriter-text {
+            line-height: 2;
+            font-size: 1.15rem;
+            min-height: 180px; /* Ensure enough space for text */
+            white-space: pre-line;
+            text-align: left;
+            padding: 0 10px;
+        }
+
+        .action-btn {
+            margin-top: 35px;
+            padding: 15px 45px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+            display: none; /* Shown after typing finishes */
+        }
+
+        .action-btn:hover {
+            background: var(--gold);
+            color: white;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* --- PROPOSAL PAGE SPECIFIC --- */
+        .proposal-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        .btn-yes {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        .btn-yes:hover {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            transform: translateY(-2px) scale(1.02);
+        }
+        .btn-no {
+            background: rgba(255,255,255,0.5);
+            color: var(--text-dark);
+            border: 1px solid #ddd;
+            padding: 15px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        .btn-no:hover {
+            background: rgba(255,255,255,0.7);
+            transform: translateY(-2px);
+        }
+
+        #countdown-timer {
+            font-size: 4.5rem;
+            color: var(--gold);
+            margin: 20px 0;
+            font-weight: bold;
+            display: none;
+            line-height: 1;
+        }
+
+        .countdown-note {
+            font-style: italic;
+            opacity: 0.8;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        .animated-gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        .gallery-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- DUA PAGE SPECIFIC --- */
+        .dua-container {
+            max-height: 450px;
+            overflow-y: auto;
+            text-align: left;
+            padding-right: 15px;
+            margin-top: 20px;
+        }
+        .dua-item {
+            margin-bottom: 25px;
+        }
+        .dua-arabic {
+            font-family: 'Scheherazade New', serif;
+            font-size: 1.9rem;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+        .dua-translation {
+            font-size: 0.95rem;
+            font-style: italic;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* --- AUDIO CONTROL --- */
+        #music-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid var(--gold);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        #music-toggle:hover {
+            background: var(--gold);
+            color: white;
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        /* --- SCROLL TO TOP (if needed, though hidden for now) --- */
+        #scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid #ddd;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 90;
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        #scroll-to-top:hover {
+            background: rgba(255,255,255,0.7);
+        }
+
+        /* Heartbeat effect for proposal page */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .heartbeat-effect {
+            animation: heartbeat 1.5s infinite;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="bg-container"></div>
+    <div class="moonlight-glow" id="glow-effect"></div>
+    <div class="calligraphy-name">سعدية</div>
+    <div class="watermark-quranic">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</div>
+    
+    <div id="particle-container"></div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <audio id="heartbeatSound" loop preload="auto">
+        <source src="https://www.soundjay.com/buttons/sounds/button-7.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button id="music-toggle" onclick="toggleMusic()">♪</button>
+    <button id="scroll-to-top" onclick="scrollToTop()">↑</button>
+
+    <div class="page active" id="p1" data-effect="🌸" data-color="#fff" data-glow="#fff">
+        <div class="content-card">
+            <h2>Dear Sadia Madam,</h2>
+            <div class="typewriter-text" data-text="Eid Mubarak to you. May this beautiful day bring endless barakah into your life.
+            You are one of the most sincere and kind-hearted souls I have ever known.
+            Your honesty, your simplicity, your haya — everything about you feels pure.
+            You carry yourself with such grace, such dignity, such respect for deen.
+            On this Eid, I pray Allah keeps your heart always this clean and your smile always this bright.
+            You truly deserve happiness in both dunya and akhirah.
+            With deep respect,
+            — Yours"></div>
+            <button class="action-btn" onclick="nextPage(2)">Our Story Begins →</button>
+        </div>
+    </div>
+
+    <div class="page" id="p2" data-effect="✦" data-color="var(--silver)" data-glow="rgba(var(--silver), 0.5)">
+        <div class="content-card">
+            <h2>20 December — The First Request</h2>
+            <div class="typewriter-text" data-text="Dear Madam,
+            That day we were two completely unknown people. No connection, no history — just strangers in this big world.
+            And yet, something pushed my heart to send you that request. Without overthinking, without planning — I sent you Salam.
+            I even sent a Nikah proposal, perhaps because I had seen such a pure, modest, and loyal girl for the first time in my life.
+            When I started asking you questions, you often replied 'No, I can't say' or with firm honesty.
+            It was these qualities that deepened my admiration and connection with you.
+            — Always Sincere"></div>
+            <button class="action-btn" onclick="nextPage(3)">The Next Memory →</button>
+        </div>
+    </div>
+
+    <div class="page" id="p3" data-effect="❤" data-color="var(--soft-pink)" data-glow="rgba(250, 218, 221, 0.7)">
+        <div class="content-card">
+            <h2>26 December — When My Heart Knew</h2>
+            <div class="typewriter-text" data-text="Dear Madam,
+            The day you told me that you spoke to your Ammi about me… I cannot explain what I felt in that moment.
+            Who does that in today’s world? Who is that transparent and pure? You did not hide me. You did not play games. You were clear and halal.
+            That honesty touched my heart deeply. That was the day my respect turned into deep love and obsession.
+            You never lie, always pure and truthful. What more does a husband need in his wife? I love you deeply, profoundly.
+            Your nature, your goodness, everything about you is perfect, MashaAllah.
+            — Forever Grateful"></div>
+            <button class="action-btn" onclick="nextPage(4)">A Special Date →</button>
+        </div>
+    </div>
+
+    <div class="page" id="p4" data-effect="✨" data-color="var(--gold)" data-glow="rgba(212, 175, 55, 0.7)">
+        <div class="content-card">
+            <h2>7 September — A Birthday Missed & Cherished</h2>
+            <div class="typewriter-text" data-text="Dear Madam,
+            When your birthday came, I was afraid. I kept thinking… do I have the right to celebrate it?
+            I stayed quiet, even though my heart wanted to wish you loudly. That silence still makes me feel a little ashamed.
+            I was scared in my love, afraid of misunderstanding. For that, I sincerely apologize.
+            But today I say it clearly — Happy Birthday, from my heart.
+            May Allah give you a long, healthy, beautiful life full of noor. You truly deserve all the happiness.
+            — With Warmth"></div>
+            <button class="action-btn" onclick="nextPage(5)">One Important Day →</button>
+        </div>
+    </div>
+
+    <div class="page" id="p5" data-effect="•" data-color="var(--gold)" data-glow="rgba(212, 175, 55, 0.5)">
+        <div class="content-card">
+            <h2>28 January — Our First Conversation</h2>
+            <div class="typewriter-text" data-text="Dear Madam,
+            That day my tongue slipped, and I said something careless on our first call.
+            I told you I was leaving, that I might not be perfect for you, a mistake born of insecurity.
+            You became upset and scolded me strongly — and you were right. That was my weakness.
+            But your voice was so soft, so gentle, so unbelievably sweet. Even in anger, there was care in your tone.
+            I promised myself that day… I will never hurt you like that again. I love your scolding, your anger, your everything.
+            This date, this memory, I will never forget.
+            — Truly Yours"></div>
+            <button class="action-btn" onclick="nextPage(6)">The Day I Saw You →</button>
+        </div>
+    </div>
+
+    <div class="page" id="p6" data-effect="💧" data-color="var(--gold)" data-glow="rgba(212, 175, 55, 0.6)">
+        <div class="content-card">
+            <h2>11 September — The Day My Heart Froze</h2>
+            <div class="typewriter-text" data-text="Dear Madam,
+            The first time I saw you in photos… I froze. My heartbeat became so fast.
+            It felt like someone descended from the moon, a fairy from the sky.
+            I had never seen such natural beauty before — not just outside, but inside too.
+            Your eyes carried calmness. Your smile carried peace.
+            You are my dream girl, my dream woman, truly real. I have never seen anyone like you.
+            I genuinely felt Allah sent you as a gift into my life. From that moment, I knew… you are different from everyone.
+            — Always Admiring You"></div>
+            <button class="action-btn" onclick="nextPage(7)">Our Future Together →</button>
+        </div>
+    </div>
+
+    <div class="page" id="p7" data-effect="🌼" data-color="#fff" data-glow="rgba(255, 255, 255, 0.8)">
+        <div class="content-card">
+            <h2>Our Future Together — A Vision</h2>
+            <div class="typewriter-text" data-text="Dear Madam,
+            I imagine a life where we walk side by side through every season.
+            We wake up for Fajr together and whisper duas for each other, hand in hand.
+            We build a home filled with peace, laughter, and pure, halal love.
+            We travel to Makkah and Madinah together, performing Umrah and Hajj.
+            Even in our 70s and 80s, I see us smiling, like young souls, with no ego, no distance.
+            Only companionship, sukoon (tranquility), and endless love.
+            I am yours. Hug me, kiss me, love me, scold me, even playfully punch me in love—everything is accepted if it's from you.
+            I will never share you with anyone. I will give you all the happiness in life.
+            One look at you, and anyone would fall in love. You define perfection.
+            InshaAllah, always together."></div>
+            <button class="action-btn" onclick="nextPage(8)">My Final Words →</button>
+        </div>
+    </div>
+
+    <div class="page" id="p8" data-effect="❣" data-color="var(--blush-red)" data-glow="rgba(227, 11, 92, 0.6)">
+        <div class="content-card">
+            <h2>Forever Yours — My Heart's Confession</h2>
+            <div class="typewriter-text" data-text="Dear Madam,
+            Thank you for entering my life so unexpectedly and beautifully.
+            You changed the way I think, the way I feel, the way I pray.
+            Because of you, I want to become a better man, a better Muslim.
+            You are not just someone I love — you are someone I deeply respect and am utterly obsessed with.
+            You are Allah’s most precious gift to my heart.
+            And I want to spend every breath of my life choosing you, loving you, and making you happy.
+            I truly, truly love you.
+            Forever yours."></div>
+            <button class="action-btn" onclick="nextPage(9)">One Last Question Awaits →</button>
+        </div>
+    </div>
+
+    <div class="page" id="p9" data-effect="💍" data-color="var(--gold)" data-glow="rgba(212, 175, 55, 0.8)">
+        <div class="content-card heartbeat-effect" id="proposal-card">
+            <h2 id="proposal-heading">Madam...</h2>
+            <div class="typewriter-text" id="proposal-text" data-text="From strangers...
+            To destiny...
+            To love...
+
+            Will you marry me?"></div>
+            
+            <div class="proposal-btns" id="proposal-actions" style="display:none;">
+                <button class="btn-yes" onclick="handleProposal(true)">💍 Yes, Always</button>
+                <button class="btn-no" onclick="handleProposal(false)">🤍 Let Me Think</button>
+            </div>
+
+            <div id="countdown-timer"></div>
+            <p class="countdown-note" id="countdown-note" style="display:none;">Your Rafeh will wait for you with patience and Dua, until then.</p>
+
+            <div id="wedding-celebration" style="display:none;">
+                <h2>Alhamdulillah.</h2>
+                <p style="margin-top: 10px; font-size: 1.1rem;">Our forever begins now.</p>
+                <div class="animated-gallery" id="gallery-reveal">
+                    <img src="https://images.unsplash.com/photo-1590076213615-56839556c66d?q=80&w=300" alt="Couple at Kaaba" class="gallery-img">
+                    <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=300" alt="Couple Reading Quran" class="gallery-img">
+                    <img src="https://images.unsplash.com/photo-1579290076-ad185b0d00d5?q=80&w=300" alt="Nikah Ceremony" class="gallery-img">
+                </div>
+                <button class="action-btn" style="display:inline-block;" onclick="nextPage(10)">Read Our Dua →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="p10" data-effect="⭐" data-color="#FFD700" data-glow="rgba(255,215,0,0.7)">
+        <div class="content-card">
+            <h2>Dua For Our Marriage</h2>
+            <div class="dua-container">
+                <div class="dua-item">
+                    <span class="dua-arabic">اللهم بارك لنا وبارك علينا واجمع بيننا في خير</span>
+                    <span class="dua-translation">O Allah, bless us and join us in goodness.</span>
+                </div>
+                <div class="dua-item">
+                    <span class="dua-arabic">اللهم اجعل بيننا مودة ورحمة وسكينة دائمة</span>
+                    <span class="dua-translation">O Allah, place between us constant love, mercy, and tranquility.</span>
+                </div>
+                <div class="dua-item">
+                    <span class="dua-arabic">اللهم ارزقنا ذرية صالحة طيبة</span>
+                    <span class="dua-translation">O Allah, bless us with righteous and pure offspring.</span>
+                </div>
+                <div class="dua-item">
+                    <span class="dua-arabic">اللهم احفظها لي واحفظني لها</span>
+                    <span class="dua-translation">O Allah, protect her for me and protect me for her.</span>
+                </div>
+                <div class="dua-item">
+                    <span class="dua-arabic">اللهم ارزقنا الصحة والعافية وطول العمر معا</span>
+                    <span class="dua-translation">O Allah, grant us health, well-being, and a long life together.</span>
+                </div>
+                <div class="dua-item">
+                    <span class="dua-arabic">اللهم اجعل بيتنا بيتا مليئا بالإيمان والنور</span>
+                    <span class="dua-translation">O Allah, make our home a home filled with faith and light.</span>
+                </div>
+            </div>
+            <button class="action-btn" style="display:inline-block;" onclick="location.reload()">Ameen 🤍 (Replay Story)</button>
+        </div>
+    </div>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        const bgMusic = document.getElementById('bgMusic');
+        const heartbeatSound = document.getElementById('heartbeatSound');
+        const particleContainer = document.getElementById('particle-container');
+        const glowEffect = document.getElementById('glow-effect');
+        const loadingSpinner = document.getElementById('loading-spinner');
+
+        let currentPageIndex = 0;
+        let particleInterval;
+        let typingTimeout;
+
+        // --- Utility Functions ---
+        function clearParticles() {
+            clearInterval(particleInterval);
+            particleContainer.innerHTML = '';
+        }
+
+        function spawnParticle(symbol, color) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.innerHTML = symbol;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '-20px';
+            p.style.color = color;
+            p.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            p.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            particleContainer.appendChild(p);
+            setTimeout(() => p.remove(), 6000); // Remove particle after its animation
+        }
+
+        function startParticleEffect(symbol, color) {
+            clearParticles();
+            particleInterval = setInterval(() => spawnParticle(symbol, color), 300);
+        }
+
+        function updateGlow(color) {
+            glowEffect.style.background = `radial-gradient(circle, ${color} 0%, rgba(255,253,245,0) 70%)`;
+        }
+
+        function typeWriter(pageElement) {
+            clearTimeout(typingTimeout); // Clear any existing typing animation
+            const textContainer = pageElement.querySelector('.typewriter-text');
+            const actionBtn = pageElement.querySelector('.action-btn');
+            const proposalActions = document.getElementById('proposal-
